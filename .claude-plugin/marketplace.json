@@ -1,0 +1,14 @@
+{
+  "name": "bms-tools",
+  "owner": {
+    "name": "BMS HealthFlow"
+  },
+  "description": "ปลั๊กอิน Claude Code ของทีม BMS HealthFlow สำหรับงาน Atlas",
+  "plugins": [
+    {
+      "name": "bms-progress-report",
+      "source": "./plugins/bms-progress-report",
+      "description": "ช่วยเขียน ตรวจ เทียบสัปดาห์ และส่งรายงานความคืบหน้างานพัฒนา (.md) เข้า Atlas (apim.bmscloud.in.th)"
+    }
+  ]
+}

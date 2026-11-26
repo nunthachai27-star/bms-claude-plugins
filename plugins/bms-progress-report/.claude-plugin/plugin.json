@@ -1,0 +1,6 @@
+{
+  "name": "bms-progress-report",
+  "description": "Write, check, compare week-over-week and submit BMS Progress Format v1 reports to Atlas",
+  "version": "1.1.0",
+  "author": { "name": "BMS HealthFlow" }
+}
