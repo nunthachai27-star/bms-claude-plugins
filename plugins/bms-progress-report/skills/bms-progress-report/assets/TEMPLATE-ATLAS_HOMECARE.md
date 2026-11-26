@@ -6,6 +6,8 @@ department: Health Flow
 project: Atlas HomeCare
 app: ATLAS_HOMECARE
 workstream: Product Development
+# release: "2.6.0"        # (ไม่บังคับ) รุ่นแอปที่งานนี้สังกัด — งานรุ่น (ติดตามการออกรุ่น) ใส่ release อย่างเดียว ดู PROGRESS-FORMAT ข้อ 2.2
+# parent: HF-AHC-03       # (ไม่บังคับ) ถ้างานนี้เป็นฟีเจอร์ของรุ่น ใส่ work_id ของงานรุ่น (หรือเขียน "(→ 2.6.0)" ท้าย title)
 owner: ชื่อผู้รับผิดชอบ   # แก้เป็นชื่อจริง
 co_owners: []
 report_date: 2026-11-26   # แก้เป็นวันที่ส่งจริง (ค.ศ.) — ต้องอยู่ในสัปดาห์ปัจจุบันหรือสัปดาห์ก่อนหน้า

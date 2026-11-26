@@ -5,7 +5,7 @@ description: Write, check and submit the weekly development-progress report (.md
 
 # BMS weekly progress report → Atlas
 
-Skill version: 1.1.0 (2026-11-26)
+Skill version: 1.2.0 (2026-11-26)
 
 Developers report weekly progress as one Markdown file per work item. Atlas (https://apim.bmscloud.in.th) reads the file, **computes progress itself from the checkboxes**, and shows it to executives on "ภาพรวมผู้บริหาร" and "ภาพรวมงานพัฒนา". Your job: produce a truthful, valid file, check it against the real server, and submit it only when the developer agrees.
 
@@ -30,12 +30,15 @@ Executives make decisions from this file, so every line must be true. Look at wh
 
 ### 3. Write it — the rules that matter most
 - **Front matter** (between `---`): `format: bms-progress/1`; `work_id` uses only `A-Z 0-9 -` (3–40 chars); `report_date` must fall in the **current or previous ISO week** (Asia/Bangkok) — use today's date; dates are `YYYY-MM-DD` (Gregorian, not พ.ศ.); `status` ∈ `NOT_STARTED IN_PROGRESS IN_REVIEW WAITING_INFO WAITING_DECISION DONE CANCELLED`; `risk` ∈ `LOW MEDIUM HIGH CRITICAL`; `app` ∈ `ATLAS_DASHBOARD ATLAS_HOMECARE MYATLAS` (optional — Atlas infers it from `project` such as "Atlas HomeCare"); `department` is free text.
+- **Releases** (optional, §2.2): a release-tracking work may set `release: "2.5.3"` (quoted, 1–20 chars `0-9 A-Z a-z . -`); a feature that ships in it sets `release` and `parent: <work_id of the release work>` (never its own work_id; an unknown parent only warns `PARENT_UNKNOWN`). Without them Atlas infers from the title: `(→ 2.5.3)` = feature of 2.5.3, a bare `2.5.3` = the release work. Keep whichever convention the team already uses.
+- **Cross-references**: when an issue is the same problem as another work's issue, write `(ติดตามที่ HF-AHC-01 ISS-001)` — Atlas shows it as linked and counts it once. A HIGH issue marked "เลื่อนไปงานแยก" is flagged "ยังไม่มีงานติดตาม" until some report references it, so suggest creating/naming the follow-up work.
+- **Re-planning**: if phases are renamed/re-weighted and the % drops, Atlas shows "ปรับแผน" (not a regression); say why in the Change Log.
 - **Progress comes from checkboxes.** `- [x]` done / `- [ ]` not done (a space inside the brackets — `- []` is malformed). Group tasks under `### <Phase>` headings that exactly match the `## Phases` table; module sub-headings `#### F01 Name — ON_TRACK` are optional (status ∈ `NOT_STARTED IN_PROGRESS ON_TRACK AT_RISK BLOCKED DONE`).
 - `## Phases` weights must sum to **100**. The `Progress` column is the developer's own estimate; Atlas warns when it differs from the checkbox result by more than 10 points — make them agree, preferably by ticking the right boxes rather than editing numbers.
 - `## Summary` needs non-empty `### Problem`, `### Solution`, `### Result`, `### Next Action` (write `ไม่มี` if there is genuinely nothing). Next Action lines: `- [ ] งาน — ผู้รับผิดชอบ — YYYY-MM-DD`.
 - Issues: Impact `LOW MEDIUM HIGH CRITICAL`, Status `OPEN BLOCKED RESOLVED` (`CLOSED` is accepted as `RESOLVED`). Keep issue IDs stable across weeks so Atlas can track how long they stay open.
 - Decisions: Status `PENDING` / `DECIDED`. Only put things here that need someone else to decide; when decided, record the choice in Options (e.g. `… — เลือก A`).
-- Testing table: `Passed + Failed + Pending = Total`.
+- Testing table: `Passed + Failed + Pending = Total`. Optional `Kind` column: `manual` | `automated` (without it Atlas treats Total > 500 as an automated suite, labelled "เทสต์อัตโนมัติ" and kept out of cross-work test-case sums).
 - Each `##` section appears **once** (a duplicate `## Tasks` is rejected).
 - **No patient data** — no names, HN, ID numbers, addresses. Describe cases generically.
 
@@ -78,6 +81,7 @@ Resubmitting in the same week is fine — Atlas keeps every version and shows th
 - `SECTION_DUPLICATE`, `SECTION_REQUIRED`, `SUMMARY_EMPTY` → fix the section structure.
 - `PROGRESS_MISMATCH` (warning) → declared Progress ≠ checkbox result by >10 points.
 - `WORK_INACTIVE` → an admin closed this work in Atlas; ask the project admin.
+- `PARENT_UNKNOWN` (warning) → `parent` names a work Atlas has not seen yet; check the release work_id or submit the release report first. `ENUM_INVALID` on `release`/`parent` → bad version label or parent = own work_id.
 - `APP_CHANGE_IGNORED` (warning) → only the creator of the work or an admin can move it to another app.
 - HTTP 401 → token wrong or revoked; create a new one. HTTP 403 → token/session isn't from a username/password login.
 - Full list of rules: `references/format.md` §5.
