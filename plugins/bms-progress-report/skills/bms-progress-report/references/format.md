@@ -2,7 +2,7 @@
 
 เอกสารนี้สำหรับ **นักพัฒนาและผู้จัดการโครงการ** ที่ต้องส่งรายงานความคืบหน้างานพัฒนาเข้า
 **Atlas Platform** (เมนู **งานพัฒนา**) — ข้อมูลจะแสดงในหน้า **ภาพรวมงานพัฒนา** และ **ภาพรวมผู้บริหาร**
-แยกตามแอป Atlas Dashboard / Atlas Home Care / MyAtlas
+แยกตามแอป Atlas Dashboard / Atlas Home Care / MyAtlas / ระบบส่งเยี่ยมบ้าน
 
 > **ใครส่งได้**: ทุกบัญชี Atlas ที่เข้าสู่ระบบด้วย **ชื่อผู้ใช้/รหัสผ่าน** ส่งรายงานได้ทุกงาน
 > บัญชีที่เข้าด้วย **Google** ดูข้อมูลได้อย่างเดียว ส่งรายงานหรือสร้าง API token ไม่ได้
@@ -58,7 +58,7 @@ impact: กระทบกำหนด Go-live ของ รพ. นำร่อ
 | `title` | ✔ | ข้อความ | ชื่องาน |
 | `department` | ✔ | ข้อความ | ฝ่าย/ทีมที่ทำงานนี้ เช่น `Health Flow` — เขียนได้อิสระ ระบบไม่ตรวจกับรายชื่อใด ๆ (แต่ควรใช้ค่าเดิมทุกสัปดาห์) |
 | `project` | | ข้อความ | ชื่อโครงการใหญ่ที่งานนี้สังกัด — ถ้าไม่ใส่ `app` ระบบใช้ช่องนี้เดาแอป (ดู 2.1) |
-| `app` | | `ATLAS_DASHBOARD` `ATLAS_HOMECARE` `MYATLAS` | แอปที่งานนี้สังกัด ใช้จัดกลุ่มในหน้าภาพรวม (ดู 2.1) |
+| `app` | | `ATLAS_DASHBOARD` `ATLAS_HOMECARE` `MYATLAS` `HOME_VISIT_REFER` | แอปที่งานนี้สังกัด ใช้จัดกลุ่มในหน้าภาพรวม (ดู 2.1) |
 | `workstream` | | ข้อความ | กลุ่มงานสำหรับหน้าภาพรวม เช่น `Product Development`, `Implementation`, `Marketing` (ไม่ใส่ = `อื่น ๆ`) |
 | `owner` | ✔ | ข้อความ | ผู้รับผิดชอบหลัก |
 | `co_owners` | | รายการ `[a, b]` | ผู้ร่วมรับผิดชอบ |
@@ -92,10 +92,11 @@ impact: กระทบกำหนด Go-live ของ รพ. นำร่อ
 | `ATLAS_DASHBOARD` | Atlas Dashboard | ระบบอื่น ๆ |
 | `ATLAS_HOMECARE` | Atlas Home Care | ระบบเยี่ยมบ้าน |
 | `MYATLAS` | MyAtlas | MyAtlas Platform |
+| `HOME_VISIT_REFER` | ระบบส่งเยี่ยมบ้าน | ระบบเยี่ยมบ้าน |
 
-- ใส่ `app` ได้เลยถ้ารู้ (แนะนำ) — ค่าอื่นนอกจากสามค่านี้ ระบบ **ไม่รับไฟล์**
+- ใส่ `app` ได้เลยถ้ารู้ (แนะนำ) — ค่าอื่นนอกจากสี่ค่านี้ ระบบ **ไม่รับไฟล์**
 - ถ้า **ไม่ใส่** `app` ระบบเดาจาก `project` (ไม่สนตัวพิมพ์เล็ก/ใหญ่และช่องว่าง):
-  `Atlas HomeCare` / `Atlas Home Care` → `ATLAS_HOMECARE`, `MyAtlas` → `MYATLAS`, `Atlas Dashboard` → `ATLAS_DASHBOARD`
+  `Atlas HomeCare` / `Atlas Home Care` → `ATLAS_HOMECARE`, `MyAtlas` → `MYATLAS`, `Atlas Dashboard` → `ATLAS_DASHBOARD`, `ระบบส่งเยี่ยมบ้าน` → `HOME_VISIT_REFER`
 - ถ้าเดาไม่ได้ ระบบ **รับไฟล์พร้อมคำเตือน** `APP_UNKNOWN` และแสดงงานในกลุ่ม "ไม่ระบุแอป"
 - แอปของงานจะเปลี่ยนตามไฟล์ใหม่ก็ต่อเมื่อผู้ส่งเป็นคนที่ส่งงานนี้ครั้งแรก หรือเป็นผู้ดูแลระบบ
 
@@ -448,4 +449,5 @@ curl "https://<atlas>/api/progress/reports/latest?work_id=HF-ATLAS-RAM" \
   - Atlas Home Care: [`templates/TEMPLATE-ATLAS_HOMECARE.md`](templates/TEMPLATE-ATLAS_HOMECARE.md)
   - MyAtlas: [`templates/TEMPLATE-MYATLAS.md`](templates/TEMPLATE-MYATLAS.md)
   - Atlas Dashboard: [`templates/TEMPLATE-ATLAS_DASHBOARD.md`](templates/TEMPLATE-ATLAS_DASHBOARD.md)
+  - ระบบส่งเยี่ยมบ้าน: [`templates/TEMPLATE-HOME_VISIT_REFER.md`](templates/TEMPLATE-HOME_VISIT_REFER.md)
 - ตัวอย่างที่กรอกครบ (แปลงจาก TLS Atlas HomeCare – Risk & Alert Map): [`templates/EXAMPLE-HF-ATLAS-RAM.md`](templates/EXAMPLE-HF-ATLAS-RAM.md)

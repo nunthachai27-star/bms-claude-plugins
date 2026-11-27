@@ -1,11 +1,11 @@
 ---
 name: bms-progress-report
-description: Write, check and submit the weekly development-progress report (.md, "BMS Progress Format v1") to Atlas at apim.bmscloud.in.th. Use this whenever a BMS / HealthFlow developer wants to send, prepare, update or fix their weekly progress report ("ส่งรายงานความคืบหน้า", "อัปเดต progress", "ทำไฟล์ .md ส่ง Atlas", "รายงานประจำสัปดาห์งานพัฒนา", "แก้ไฟล์ HF-…​.md ที่ส่งไม่ผ่าน"), mentions work IDs like HF-AHC-01, Atlas Home Care / MyAtlas / Atlas Dashboard development status, or asks why their progress file was rejected — even if they don't say "skill" or name the format.
+description: Write, check and submit the weekly development-progress report (.md, "BMS Progress Format v1") to Atlas at apim.bmscloud.in.th. Use this whenever a BMS / HealthFlow developer wants to send, prepare, update or fix their weekly progress report ("ส่งรายงานความคืบหน้า", "อัปเดต progress", "ทำไฟล์ .md ส่ง Atlas", "รายงานประจำสัปดาห์งานพัฒนา", "แก้ไฟล์ HF-…​.md ที่ส่งไม่ผ่าน"), mentions work IDs like HF-AHC-01, Atlas Home Care / MyAtlas / Atlas Dashboard / ระบบส่งเยี่ยมบ้าน (home-visit referral) development status, or asks why their progress file was rejected — even if they don't say "skill" or name the format.
 ---
 
 # BMS weekly progress report → Atlas
 
-Skill version: 1.2.0 (2026-11-26)
+Skill version: 1.3.0 (2026-11-27)
 
 Developers report weekly progress as one Markdown file per work item. Atlas (https://apim.bmscloud.in.th) reads the file, **computes progress itself from the checkboxes**, and shows it to executives on "ภาพรวมผู้บริหาร" and "ภาพรวมงานพัฒนา". Your job: produce a truthful, valid file, check it against the real server, and submit it only when the developer agrees.
 
@@ -13,7 +13,7 @@ Talk to the developer in Thai (they write Thai); keep technical tokens (field na
 
 ## Files in this skill
 - `references/format.md` — the full, authoritative format spec (Thai). Read the sections you need: §2 front matter, §3 sections, §5 what gets rejected / warned. Read it before writing a file from scratch.
-- `assets/TEMPLATE-ATLAS_HOMECARE.md`, `assets/TEMPLATE-MYATLAS.md`, `assets/TEMPLATE-ATLAS_DASHBOARD.md` — per-app templates (tasks and Release Readiness tailored to that app; they pass the checker as-is).
+- `assets/TEMPLATE-ATLAS_HOMECARE.md`, `assets/TEMPLATE-MYATLAS.md`, `assets/TEMPLATE-ATLAS_DASHBOARD.md`, `assets/TEMPLATE-HOME_VISIT_REFER.md` — per-app templates (tasks and Release Readiness tailored to that app; they pass the checker as-is).
 - `assets/template.md` — generic blank template with every section (fallback when no per-app template fits).
 - `assets/example-HF-AHC-01.md` — a real, accepted report; the best model for tone and level of detail.
 - `scripts/submit.mjs` — checks (dry-run) or submits files through the Atlas API. Node 18+.
@@ -23,13 +23,13 @@ Talk to the developer in Thai (they write Thai); keep technical tokens (field na
 
 ### 1. Find or start the file
 - If the developer already has a report (e.g. `HF-AHC-01_….md` from last week), **update that file** — keep `work_id` unchanged forever (it links every week's history), bump `report_date`, tick the boxes that are now done, refresh Summary / Issues / Decisions / This Week / Next Week, and add a Change Log row.
-- Otherwise pick the template matching the work's app — `assets/TEMPLATE-ATLAS_HOMECARE.md` (Atlas HomeCare), `assets/TEMPLATE-MYATLAS.md` (MyAtlas) or `assets/TEMPLATE-ATLAS_DASHBOARD.md` (Atlas Dashboard); ask the developer if it is unclear which app. Copy it to `<work_id>_<short-name>.md`, replace the example dates (`report_date` etc.), titles, tasks and placeholder rows with real content, and delete tasks that don't apply. If no per-app template fits, use the generic `assets/template.md`.
+- Otherwise pick the template matching the work's app — `assets/TEMPLATE-ATLAS_HOMECARE.md` (Atlas HomeCare), `assets/TEMPLATE-MYATLAS.md` (MyAtlas), `assets/TEMPLATE-ATLAS_DASHBOARD.md` (Atlas Dashboard) or `assets/TEMPLATE-HOME_VISIT_REFER.md` (ระบบส่งเยี่ยมบ้าน, work IDs HF-HVR-…); ask the developer if it is unclear which app. Copy it to `<work_id>_<short-name>.md`, replace the example dates (`report_date` etc.), titles, tasks and placeholder rows with real content, and delete tasks that don't apply. If no per-app template fits, use the generic `assets/template.md`.
 
 ### 2. Gather the facts from the project, not from imagination
 Executives make decisions from this file, so every line must be true. Look at what the repo can tell you — recent `git log` (since last report date), merged branches/PRs, open TODO/issue lists, test results, release notes — and **ask the developer** for what only they know: blockers, decisions needed from management, dates, owner names, test counts. Do not invent percentages, test numbers, dates, or tasks; leave an item unticked or ask rather than guess.
 
 ### 3. Write it — the rules that matter most
-- **Front matter** (between `---`): `format: bms-progress/1`; `work_id` uses only `A-Z 0-9 -` (3–40 chars); `report_date` must fall in the **current or previous ISO week** (Asia/Bangkok) — use today's date; dates are `YYYY-MM-DD` (Gregorian, not พ.ศ.); `status` ∈ `NOT_STARTED IN_PROGRESS IN_REVIEW WAITING_INFO WAITING_DECISION DONE CANCELLED`; `risk` ∈ `LOW MEDIUM HIGH CRITICAL`; `app` ∈ `ATLAS_DASHBOARD ATLAS_HOMECARE MYATLAS` (optional — Atlas infers it from `project` such as "Atlas HomeCare"); `department` is free text.
+- **Front matter** (between `---`): `format: bms-progress/1`; `work_id` uses only `A-Z 0-9 -` (3–40 chars); `report_date` must fall in the **current or previous ISO week** (Asia/Bangkok) — use today's date; dates are `YYYY-MM-DD` (Gregorian, not พ.ศ.); `status` ∈ `NOT_STARTED IN_PROGRESS IN_REVIEW WAITING_INFO WAITING_DECISION DONE CANCELLED`; `risk` ∈ `LOW MEDIUM HIGH CRITICAL`; `app` ∈ `ATLAS_DASHBOARD ATLAS_HOMECARE MYATLAS HOME_VISIT_REFER` (optional — Atlas infers it from `project` such as "Atlas HomeCare"); `department` is free text.
 - **Releases** (optional, §2.2): a release-tracking work may set `release: "2.5.3"` (quoted, 1–20 chars `0-9 A-Z a-z . -`); a feature that ships in it sets `release` and `parent: <work_id of the release work>` (never its own work_id; an unknown parent only warns `PARENT_UNKNOWN`). Without them Atlas infers from the title: `(→ 2.5.3)` = feature of 2.5.3, a bare `2.5.3` = the release work. Keep whichever convention the team already uses.
 - **Cross-references**: when an issue is the same problem as another work's issue, write `(ติดตามที่ HF-AHC-01 ISS-001)` — Atlas shows it as linked and counts it once. A HIGH issue marked "เลื่อนไปงานแยก" is flagged "ยังไม่มีงานติดตาม" until some report references it, so suggest creating/naming the follow-up work.
 - **Re-planning**: if phases are renamed/re-weighted and the % drops, Atlas shows "ปรับแผน" (not a regression); say why in the Change Log.
